@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-Hant"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><title>MARDEK RPG ｜ 繁體中文版</title>
+<style>
+:root{color-scheme:dark;font:16px "Microsoft JhengHei",sans-serif;background:#0c1018;color:#ecdfc3}
+*{box-sizing:border-box}
+body{margin:auto;min-height:100vh;background:radial-gradient(ellipse at 50% 25%,#223044,#111824 65%,#090e16);display:flex;flex-flow:column;align-items:center;justify-content:center}
+header,footer{width:min(96vw,calc((100vh - 145px) * 1.363636),1050px);min-width:min(92vw,600px);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:13px 0}
+strong{font:23px Georgia;letter-spacing:4px;color:#f6d89f}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+a,button{font:inherit;font-size:14px;display:inline-block;color:#d2cfca;border:1px solid #526075;background:#1c2635;padding:7px 15px;border-radius:4px;cursor:pointer;text-decoration:none}
+a:hover,button:hover,a[aria-current]{border-color:#e9c589;color:#ffe7b8;background:#433725}
+main{width:min(96vw,calc((100vh - 145px) * 1.363636),1050px);min-width:min(92vw,600px);aspect-ratio:15 / 11;box-shadow:0 12px 40px #0007,0 0 0 1px #585044;background:black}
+ruffle-player{display:block;width:100%;height:100%;outline:0}
+footer{font-size:14px;color:#c4c9d4;line-height:2}
+kbd{color:#f1d9ae;font:15px Consolas,monospace}
+small{color:#adb4bc}
+</style>
+<header><strong>MARDEK</strong><nav>
+<a href="?c=1">第一章　墜落之星</a>
+<a href="?c=2">第二章　新英雄</a>
+<a href="?c=3">第三章　四方基石</a>
+</nav><button id="full">全螢幕</button></header>
+<main id="game"></main>
+<footer><div><kbd>↑ ↓ ← →</kbd> 移動　<kbd>X</kbd> 確定／互動　<kbd>Z</kbd> 取消／快轉　<kbd>Enter</kbd> 選單　<kbd>L</kbd> 對話紀錄</div><small>請輸入英文或數字作為存檔名稱，切章前先存檔</small></footer>
+<script src="player/ruffle.js"></script>
+<script>
+const chapter=Number(new URLSearchParams(location.search).get('c'))||1;
+const links=[...document.querySelectorAll('nav a')];
+const ch=[1,2,3].includes(chapter)?chapter:1;
+links[ch-1].setAttribute('aria-current','page');
+document.title='MARDEK ｜ '+links[ch-1].textContent;
+const player=window.RufflePlayer.newest().createPlayer();
+document.querySelector('main').appendChild(player);
+player.tabIndex=0;
+player.ruffle().load({url:'zh-TW/MARDEK'+ch+'.swf',autoplay:'on',unmuteOverlay:'hidden',allowScriptAccess:false,openUrlMode:'confirm',backgroundColor:'#000000',letterbox:'on',splashScreen:false}).then(()=>player.focus());
+document.querySelector('#full').onclick=()=>{player.requestFullscreen();player.focus()};
+</script>
+</html>
