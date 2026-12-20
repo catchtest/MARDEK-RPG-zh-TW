@@ -1,29 +1,189 @@
 <!doctype html>
-<html lang="zh-Hant"><meta charset="utf-8">
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="data:,"><title>MARDEK RPG ｜ 繁體中文版</title>
+<link rel="icon" href="data:,">
+<title>MARDEK RPG ｜ 繁體中文版</title>
 <style>
-:root{color-scheme:dark;font:16px "Microsoft JhengHei",sans-serif;background:#0c1018;color:#ecdfc3}
-*{box-sizing:border-box}
-body{margin:auto;min-height:100vh;background:radial-gradient(ellipse at 50% 25%,#223044,#111824 65%,#090e16);display:flex;flex-flow:column;align-items:center;justify-content:center}
-header,footer{width:min(96vw,calc((100vh - 145px) * 1.363636),1050px);min-width:min(92vw,600px);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:13px 0}
-strong{font:23px Georgia;letter-spacing:4px;color:#f6d89f}
-nav{display:flex;gap:8px;flex-wrap:wrap}
-a,button{font:inherit;font-size:14px;display:inline-block;color:#d2cfca;border:1px solid #526075;background:#1c2635;padding:7px 15px;border-radius:4px;cursor:pointer;text-decoration:none}
-a:hover,button:hover,a[aria-current]{border-color:#e9c589;color:#ffe7b8;background:#433725}
-main{width:min(96vw,calc((100vh - 145px) * 1.363636),1050px);min-width:min(92vw,600px);aspect-ratio:15 / 11;box-shadow:0 12px 40px #0007,0 0 0 1px #585044;background:black}
-ruffle-player{display:block;width:100%;height:100%;outline:0}
-footer{font-size:14px;color:#c4c9d4;line-height:2}
-kbd{color:#f1d9ae;font:15px Consolas,monospace}
-small{color:#adb4bc}
+:root {
+  color-scheme: dark;
+  font: 14px "Microsoft JhengHei", "PingFang TC", sans-serif;
+  --gold: #f0ce91;
+  --edge: #403b32;
+  --gutter: clamp(14px, 2vw, 42px);
+}
+* { box-sizing: border-box }
+body {
+  margin: 0;
+  height: 100vh;
+  height: 100dvh;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  background: #0b0f15;
+  color: #d4d7da;
+}
+header, footer { padding-inline: var(--gutter); background: #11161e }
+header {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  border-bottom: 1px solid var(--edge);
+}
+strong, a, button, .controls, .controls span, small { display: flex; align-items: center }
+strong {
+  gap: 10px;
+  font: bold 21px Georgia, serif;
+  letter-spacing: .19em;
+  color: var(--gold);
+}
+nav { display: flex }
+a, button {
+  gap: 10px;
+  color: #c1c7d0;
+  cursor: pointer;
+  text-decoration: none;
+  font: inherit;
+  background: none;
+  white-space: nowrap;
+}
+a {
+  position: relative;
+  justify-content: center;
+  height: 46px;
+  padding-inline: clamp(16px, 2vw, 36px);
+  font-size: 15px;
+  letter-spacing: .06em;
+}
+a span { font-size: 12px; opacity: .77 }
+a:hover, button:hover, a[aria-current] { color: var(--gold); background: #ffffff08 }
+a[aria-current] {
+  background: linear-gradient(transparent, #d4a4581c);
+  box-shadow: inset 0 -2px #d6ad70;
+}
+a[aria-current]::after {
+  content: "";
+  position: absolute;
+  bottom: 1px;
+  width: 6px;
+  height: 6px;
+  background: var(--gold);
+  transform: rotate(45deg);
+}
+button {
+  justify-self: end;
+  padding: 5px 10px;
+  border: 1px solid #454952;
+  border-radius: 4px;
+}
+button:hover { border-color: #af915e }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-offset: -3px }
+main {
+  display: grid;
+  place-items: center;
+  container-type: size;
+  background: radial-gradient(ellipse at center, #202b38 0%, #10161f 60%, #080b11 100%);
+}
+ruffle-player {
+  display: block;
+  width: min(100%, calc(100cqh * 15 / 11));
+  height: min(100%, calc(100cqw * 11 / 15));
+  background: black;
+  box-shadow: 0 0 0 1px #b99b652e, 0 0 48px #0009;
+  outline: 0;
+}
+ruffle-player:fullscreen { width: 100%; height: 100% }
+footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 16px;
+  min-height: 38px;
+  padding-block: 6px;
+  border-top: 1px solid var(--edge);
+  color: #bfc5ce;
+  font-size: 13px;
+}
+.controls { gap: clamp(10px, 1.45vw, 30px); flex-wrap: wrap; justify-content: center }
+.controls span, small { gap: 7px }
+kbd {
+  font: 14px/19px Consolas, monospace;
+  min-width: 22px;
+  text-align: center;
+  padding: 0 5px;
+  border: 1px solid #434954;
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  background: #1c232e;
+  color: var(--gold);
+}
+small { font-size: inherit; color: #aeb6c3 }
+small svg { color: #d5b57f; flex: none }
+@media (max-width: 920px) {
+  footer { flex-direction: column; justify-content: center; font-size: 12px }
+  strong { font-size: 17px; gap: 6px }
+  a { padding-inline: 12px; gap: 6px }
+}
+@media (max-width: 740px) {
+  header { grid-template-columns: auto 1fr auto; padding-inline: 8px }
+  nav { justify-content: center }
+  strong span, button span { display: none }
+  button { padding: 6px }
+  a { height: 40px; font-size: 14px; padding-inline: 10px }
+  .controls { gap: 5px 10px }
+  .controls span { gap: 4px }
+}
+@media (max-width: 520px) {
+  a { flex-direction: column; gap: 0; height: 48px; padding-inline: 7px }
+  footer { padding-inline: 6px }
+  .controls { max-width: 320px }
+  small { text-align: center }
+}
+@media (max-height: 540px) {
+  a { height: 34px }
+  a span, small { display: none }
+  footer { min-height: 30px; padding-block: 3px }
+}
 </style>
-<header><strong>MARDEK</strong><nav>
-<a href="?c=1">第一章　墜落之星</a>
-<a href="?c=2">第二章　新英雄</a>
-<a href="?c=3">第三章　四方基石</a>
-</nav><button id="full">全螢幕</button></header>
+</head>
+<body>
+<header>
+  <strong aria-label="MARDEK">
+    <svg width="24" height="30" viewBox="0 0 24 30" fill="none" aria-hidden="true">
+      <path d="M12 1 16 7 13.5 19h-3L8 7Z" stroke="currentColor" stroke-width="1.4"/>
+      <path fill="currentColor" d="M12 2v17h-2L8 7Zm-9 14 9 3 9-3-2 4-6 1v4l1.5 1.5L12 29l-2.5-2.5L11 25v-4l-6-1Z"/>
+      <path d="m2 8 2 2-2 2-2-2Zm20 0 2 2-2 2-2-2Z" fill="currentColor"/>
+    </svg>
+    <span>MARDEK</span>
+  </strong>
+  <nav aria-label="選擇章節">
+    <a href="?c=1"><span>第一章</span> 墜落之星</a>
+    <a href="?c=2"><span>第二章</span> 新英雄</a>
+    <a href="?c=3"><span>第三章</span> 四方基石</a>
+  </nav>
+  <button id="full" aria-label="全螢幕" title="全螢幕">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+      <path d="M1.5 6V1.5H6m4 0h4.5V6m0 4v4.5H10m-4 0H1.5V10"/>
+    </svg>
+    <span>全螢幕</span>
+  </button>
+</header>
 <main id="game"></main>
-<footer><div><kbd>↑ ↓ ← →</kbd> 移動　<kbd>X</kbd> 確定／互動　<kbd>Z</kbd> 取消／快轉　<kbd>Enter</kbd> 選單　<kbd>L</kbd> 對話紀錄</div><small>請輸入英文或數字作為存檔名稱，切章前先存檔</small></footer>
+<footer>
+  <div class="controls">
+    <span><kbd>↑ ↓ ← →</kbd>移動</span>
+    <span><kbd>X</kbd>確定／互動</span>
+    <span><kbd>Z</kbd>取消／快轉</span>
+    <span><kbd>Enter</kbd>選單</span>
+    <span><kbd>L</kbd>對話紀錄</span>
+  </div>
+  <small>
+    <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+      <path d="M2 2h9l3 3v9H2zM5 2v4h5V2M5 14V9h6v5"/>
+    </svg>
+    存檔名稱請用英文字母或數字，切換章節前請先存檔
+  </small>
+</footer>
 <script src="player/ruffle.js"></script>
 <script>
 const chapter=Number(new URLSearchParams(location.search).get('c'))||1;
@@ -37,4 +197,5 @@ player.tabIndex=0;
 player.ruffle().load({url:'zh-TW/MARDEK'+ch+'.swf',autoplay:'on',unmuteOverlay:'hidden',allowScriptAccess:false,openUrlMode:'confirm',backgroundColor:'#000000',letterbox:'on',splashScreen:false}).then(()=>player.focus());
 document.querySelector('#full').onclick=()=>{player.requestFullscreen();player.focus()};
 </script>
+</body>
 </html>
