@@ -227,7 +227,11 @@ document.title='MARDEK RPG ｜ '+links[ch-1].textContent;
 const player=window.RufflePlayer.newest().createPlayer();
 document.querySelector('main').appendChild(player);
 player.tabIndex=0;
-player.ruffle().load({url:'zh-TW/MARDEK'+ch+'.swf',autoplay:'on',unmuteOverlay:'hidden',allowScriptAccess:false,openUrlMode:'confirm',backgroundColor:'#000000',letterbox:'on',splashScreen:false}).then(()=>player.focus());
+// 第三章的攻略按鈕使用網站根路徑，部署在子目錄時改指向同一專案的攻略。
+const guideURL=document.querySelector('#guide').href;
+const swfGuideURL=new URL('/guide.html#c3',location.href).href;
+const urlRewriteRules=ch===3 && guideURL!==swfGuideURL ? [[swfGuideURL,guideURL]] : [];
+player.ruffle().load({url:'zh-TW/MARDEK'+ch+'.swf',autoplay:'on',unmuteOverlay:'hidden',allowScriptAccess:false,openUrlMode:'confirm',urlRewriteRules,backgroundColor:'#000000',letterbox:'on',splashScreen:false}).then(()=>player.focus());
 document.querySelector('#full').onclick=()=>{player.requestFullscreen();player.focus()};
 const instructions=document.querySelector('#instructions');
 document.querySelector('#help').onclick=()=>instructions.showModal();
