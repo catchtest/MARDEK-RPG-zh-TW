@@ -19,22 +19,23 @@ body {
   height: 100vh;
   height: 100dvh;
   display: grid;
-  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-rows: auto minmax(0, 1fr);
   background: #0b0f15;
   color: #d4d7da;
 }
-header, footer { padding-inline: var(--gutter); background: #11161e }
 header {
+  padding-inline: var(--gutter);
+  background: #11161e;
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
   border-bottom: 1px solid var(--edge);
 }
-strong, a, button, .controls, .controls span, small { display: flex; align-items: center }
+strong, a, button, .dialog-title { display: flex; align-items: center }
 strong {
   gap: 10px;
   font: bold 21px Georgia, serif;
-  letter-spacing: .19em;
+  white-space: nowrap;
   color: var(--gold);
 }
 nav { display: flex }
@@ -77,6 +78,10 @@ button {
   border-radius: 4px;
 }
 button:hover { border-color: #af915e }
+.actions { justify-self: end; display: flex; align-items: center; gap: 8px }
+#guide, #help { height: auto; padding: 6px 9px; gap: 6px; font: inherit; letter-spacing: normal; border: 0; border-radius: 4px }
+#guide { color: var(--gold) }
+#guide span { font: inherit; opacity: 1 }
 a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-offset: -3px }
 main {
   display: grid;
@@ -93,22 +98,31 @@ ruffle-player {
   outline: 0;
 }
 ruffle-player:fullscreen { width: 100%; height: 100% }
-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px 16px;
-  min-height: 38px;
-  padding-block: 6px;
-  border-top: 1px solid var(--edge);
-  color: #bfc5ce;
-  font-size: 13px;
+dialog {
+  width: min(350px, 92vw);
+  max-height: 90dvh;
+  padding: 12px 22px 14px;
+  background: #141b25;
+  color: #e9ebf0;
+  border: 1px solid #716046;
+  border-radius: 10px;
+  box-shadow: 0 18px 60px #0009;
 }
-.controls { gap: clamp(10px, 1.45vw, 30px); flex-wrap: wrap; justify-content: center }
-.controls span, small { gap: 7px }
+dialog::backdrop { background: #05080ebd }
+.dialog-title {
+  justify-content: space-between;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--edge);
+}
+h2 { margin: 0; color: var(--gold); font-size: 18px }
+.dialog-title button { border: 0; padding: 6px }
+.controls { margin: 4px 0 0 }
+.controls div { display: flex; align-items: center; justify-content: space-between; padding: 10px 0 }
+.controls div + div { border-top: 1px solid #ffffff10 }
+.controls dd { margin: 0; display: flex; gap: 4px }
 kbd {
-  font: 14px/19px Consolas, monospace;
-  min-width: 22px;
+  font: 15px/25px Consolas, monospace;
+  min-width: 28px;
   text-align: center;
   padding: 0 5px;
   border: 1px solid #434954;
@@ -117,85 +131,114 @@ kbd {
   background: #1c232e;
   color: var(--gold);
 }
-small { font-size: inherit; color: #aeb6c3 }
-small svg { color: #d5b57f; flex: none }
-@media (max-width: 920px) {
-  footer { flex-direction: column; justify-content: center; font-size: 12px }
+@media (max-width: 1120px) {
+  header { grid-template-columns: auto 1fr auto }
+  nav { justify-content: center }
   strong { font-size: 17px; gap: 6px }
   a { padding-inline: 12px; gap: 6px }
+  .actions { gap: 2px }
+}
+@media (max-width: 910px) {
+  #guide, #help, #full { padding: 7px }
+  .actions span { display: none }
 }
 @media (max-width: 740px) {
-  header { grid-template-columns: auto 1fr auto; padding-inline: 8px }
-  nav { justify-content: center }
-  strong span, button span { display: none }
-  button { padding: 6px }
+  header { padding-inline: 8px }
+  strong span { display: none }
   a { height: 40px; font-size: 14px; padding-inline: 10px }
-  .controls { gap: 5px 10px }
-  .controls span { gap: 4px }
 }
 @media (max-width: 520px) {
-  a { flex-direction: column; gap: 0; height: 48px; padding-inline: 7px }
-  footer { padding-inline: 6px }
-  .controls { max-width: 320px }
-  small { text-align: center }
+  nav a { flex-direction: column; gap: 0; height: 48px; padding-inline: 7px }
+}
+@media (max-width: 359px) {
+  header { grid-template-columns: 1fr auto; padding-inline: 4px }
+  header strong { display: none }
+  nav a { padding-inline: 4px }
 }
 @media (max-height: 540px) {
   a { height: 34px }
-  a span, small { display: none }
-  footer { min-height: 30px; padding-block: 3px }
+  nav a span { display: none }
 }
 </style>
 </head>
 <body>
 <header>
-  <strong aria-label="MARDEK">
+  <strong aria-label="MARDEK RPG">
     <svg width="24" height="30" viewBox="0 0 24 30" fill="none" aria-hidden="true">
       <path d="M12 1 16 7 13.5 19h-3L8 7Z" stroke="currentColor" stroke-width="1.4"/>
       <path fill="currentColor" d="M12 2v17h-2L8 7Zm-9 14 9 3 9-3-2 4-6 1v4l1.5 1.5L12 29l-2.5-2.5L11 25v-4l-6-1Z"/>
       <path d="m2 8 2 2-2 2-2-2Zm20 0 2 2-2 2-2-2Z" fill="currentColor"/>
     </svg>
-    <span>MARDEK</span>
+    <span>MARDEK RPG</span>
   </strong>
   <nav aria-label="選擇章節">
     <a href="?c=1"><span>第一章</span> 墜落之星</a>
     <a href="?c=2"><span>第二章</span> 新英雄</a>
     <a href="?c=3"><span>第三章</span> 四方基石</a>
   </nav>
-  <button id="full" aria-label="全螢幕" title="全螢幕">
-    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-      <path d="M1.5 6V1.5H6m4 0h4.5V6m0 4v4.5H10m-4 0H1.5V10"/>
-    </svg>
-    <span>全螢幕</span>
-  </button>
+  <div class="actions">
+    <button id="help" aria-label="操作說明" title="操作說明" aria-haspopup="dialog" aria-controls="instructions">
+      <svg width="19" height="18" viewBox="0 0 20 18" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+        <rect x="1" y="3" width="18" height="12" rx="2"/>
+        <path d="M4 6.5h1.5m2 0H9m2 0h1.5m2 0H16M4 9h1.5m2 0H9m2 0h1.5m2 0H16M6 12h8"/>
+      </svg>
+      <span>操作說明</span>
+    </button>
+    <a id="guide" href="guide.html" target="_blank" rel="noopener" aria-label="繁中攻略（在新分頁開啟）" title="繁中攻略">
+      <svg width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+        <path d="M9 4Q6 2 1.5 3v11Q6 13 9 15q3-2 7.5-1V3Q12 2 9 4v11"/>
+      </svg>
+      <span>攻略</span>
+    </a>
+    <button id="full" aria-label="全螢幕" title="全螢幕">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <path d="M1.5 6V1.5H6m4 0h4.5V6m0 4v4.5H10m-4 0H1.5V10"/>
+      </svg>
+      <span>全螢幕</span>
+    </button>
+  </div>
 </header>
 <main id="game"></main>
-<footer>
-  <div class="controls">
-    <span><kbd>↑ ↓ ← →</kbd>移動</span>
-    <span><kbd>X</kbd>確定／互動</span>
-    <span><kbd>Z</kbd>取消／快轉</span>
-    <span><kbd>Enter</kbd>選單</span>
-    <span><kbd>L</kbd>對話紀錄</span>
+<dialog id="instructions" aria-labelledby="instructions-title">
+  <div class="dialog-title">
+    <h2 id="instructions-title">操作說明</h2>
+    <button id="close-help" aria-label="關閉" autofocus>
+      <svg width="18" height="18" viewBox="0 0 18 18" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+        <path d="M3 3l12 12M15 3 3 15"/>
+      </svg>
+    </button>
   </div>
-  <small>
-    <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
-      <path d="M2 2h9l3 3v9H2zM5 2v4h5V2M5 14V9h6v5"/>
-    </svg>
-    存檔名稱請用英文字母或數字，切換章節前請先存檔
-  </small>
-</footer>
+  <dl class="controls">
+    <div><dt>移動</dt><dd><kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd></dd></div>
+    <div><dt>確定／互動</dt><dd><kbd>X</kbd></dd></div>
+    <div><dt>取消／快轉</dt><dd><kbd>Z</kbd></dd></div>
+    <div><dt>選單</dt><dd><kbd>Enter</kbd></dd></div>
+    <div><dt>對話紀錄</dt><dd><kbd>L</kbd></dd></div>
+  </dl>
+</dialog>
 <script src="player/ruffle.js"></script>
 <script>
 const chapter=Number(new URLSearchParams(location.search).get('c'))||1;
 const links=[...document.querySelectorAll('nav a')];
 const ch=[1,2,3].includes(chapter)?chapter:1;
 links[ch-1].setAttribute('aria-current','page');
-document.title='MARDEK ｜ '+links[ch-1].textContent;
+document.querySelector('#guide').hash='c'+ch;
+document.title='MARDEK RPG ｜ '+links[ch-1].textContent;
 const player=window.RufflePlayer.newest().createPlayer();
 document.querySelector('main').appendChild(player);
 player.tabIndex=0;
 player.ruffle().load({url:'zh-TW/MARDEK'+ch+'.swf',autoplay:'on',unmuteOverlay:'hidden',allowScriptAccess:false,openUrlMode:'confirm',backgroundColor:'#000000',letterbox:'on',splashScreen:false}).then(()=>player.focus());
 document.querySelector('#full').onclick=()=>{player.requestFullscreen();player.focus()};
+const instructions=document.querySelector('#instructions');
+document.querySelector('#help').onclick=()=>instructions.showModal();
+document.querySelector('#close-help').onclick=()=>instructions.close();
+instructions.onclick=event=>{
+  if (event.target!==instructions) return;
+  const box=instructions.getBoundingClientRect();
+  if (event.clientX<box.left || event.clientX>box.right ||
+      event.clientY<box.top || event.clientY>box.bottom) instructions.close();
+};
+instructions.onclose=()=>player.focus();
 </script>
 </body>
 </html>
