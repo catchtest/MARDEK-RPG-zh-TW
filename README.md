@@ -1,5 +1,7 @@
 # MARDEK RPG 繁體中文翻譯版
 
+**[立即線上遊玩《MARDEK RPG》繁體中文版](https://catchtest.github.io/MARDEK-RPG-zh-TW/)**
+
 **MARDEK-RPG-zh-TW** 是《MARDEK RPG》第一至第三章的非官方繁體中文翻譯版，原作由 Pseudolonewolf 開發。本專案以 Kongregate 上可免費遊玩的 Flash 版本為基礎。
 
 - [第一章　墜落之星](https://www.kongregate.com/en/games/pseudolonewolf/mardek-rpg-chapter-1)
@@ -7,6 +9,8 @@
 - [第三章　四方基石](https://www.kongregate.com/en/games/pseudolonewolf/mardek-rpg-chapter-3)
 
 本專案以離線機器翻譯產生初稿，再使用 [OpenAI Codex](https://openai.com/codex/) 與 [GPT‑6.3 Astra](https://openai.com/index/introducing-gpt-6-3-astra/) 協助翻譯與校對，逐章比對角色對白、技能說明和道具名稱，統一三章的用語。
+
+為了更符合現代玩家的遊玩習慣，繁體中文版在原版的遊戲設定中新增了「**加速移動**」選項。開啟後，角色在城鎮、迷宮和世界地圖上的移動速度加倍，戰鬥、對話和劇情演出則維持原速。
 
 ## 在 Windows 上執行
 
