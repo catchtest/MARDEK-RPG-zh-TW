@@ -16,7 +16,7 @@
 
 需要已安裝 [Python 3](https://www.python.org/downloads/windows/) 的電腦，並能在命令提示字元執行 `python`。遊戲已內附 [Ruffle](https://ruffle.rs/) 播放器，可在本機離線遊玩。
 
-1. 將 `開始遊戲.cmd`、`serve.py`、`index.html` 和 `player`、`zh-TW` 兩個資料夾放在同一目錄，按兩下 `開始遊戲.cmd`。
+1. 將 `開始遊戲.cmd`、`serve.py`、`index.html`、`guide.html` 和 `player`、`zh-TW` 兩個資料夾放在同一目錄，按兩下 `開始遊戲.cmd`。
 2. 預設瀏覽器開啟後，在頁面上方選擇章節。若未自動開啟，請前往 [本機遊戲頁面](http://127.0.0.1:18473/)。
 3. 點一下遊戲畫面即可用鍵盤操作。遊玩期間請保持命令視窗開啟。
 4. 離開前先到存檔水晶存檔，再關閉遊戲分頁和命令視窗。

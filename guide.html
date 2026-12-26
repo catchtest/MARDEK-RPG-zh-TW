@@ -6,76 +6,330 @@
 <link rel="icon" href="data:,">
 <title>MARDEK RPG ｜ 官方攻略・繁體中文版</title>
 <style>
-:root{--ink:#28241e;--gold:#eac88d;--rail:#141a23;--line:#d7c8ae;--top:68px;--side:256px;font:16px/1.9 "Microsoft JhengHei","PingFang TC",sans-serif;background:#eae4d8;color:var(--ink)}
-main [id]{scroll-margin-top:calc(var(--top) + 15px)}
-*{box-sizing:border-box}body,h1,h2,h3,p{margin:0}a{color:inherit;text-decoration:none}button,input{font:inherit;color:inherit}button,summary{cursor:pointer}button{border:1px solid #5e5b54;background:none;border-radius:5px;padding:3px 12px}button:hover{border-color:var(--gold)}:focus-visible{outline:3px solid #b58237;outline-offset:1px}
-header{position:sticky;top:0;z-index:3;background:#0e141d;color:var(--gold);border-bottom:1px solid #725c39}
-header,.body{max-width:1320px;margin-inline:auto}
-.bar,.body{display:grid;grid-template-columns:var(--side) minmax(0,1fr)}
-.bar{height:calc(var(--top) - 1px);align-items:center;padding-right:25px}
-h1{text-align:center;font:bold 23px Georgia,serif;letter-spacing:.17em}
-h1 small{display:block;font:12px/1.4 "Microsoft JhengHei",sans-serif;color:#c7c1b3;letter-spacing:.27em;margin-top:3px}
-.tools{display:flex;gap:12px;align-items:center;justify-content:space-between;padding-left:clamp(16px,4vw,64px);font-size:14px}
-html{overflow-anchor:none}html[lang=en] .zh,html:not([lang=en]) .en{display:none}
-html[lang=en] .prose{text-align:left;line-height:1.75}html[lang=en] h1 small{letter-spacing:.08em}
-html[lang=en] h2,html[lang=en] h3{font-family:Georgia,serif;letter-spacing:normal}
-#language{display:flex;align-items:center;gap:7px;white-space:nowrap;padding:4px 10px}
-#language:hover{background:#eac88d12}
-.tools input{width:100%;min-width:0;max-width:430px;background:#222b38;padding:5px 14px;border-radius:5px;border:1px solid #444b54;color:white}.tools input::placeholder{color:#c3c6cb}#menu{display:none}
-.body{box-shadow:0 2px 28px #4d402d24}
-.rail{background:var(--rail);color:#cbd0d5}nav{position:sticky;top:var(--top);height:calc(100vh - var(--top));height:calc(100dvh - var(--top));overflow:auto;scrollbar-width:thin;scrollbar-color:#756448 #151c25;padding:12px 0 32px}
-nav .chapter{font-size:13px;letter-spacing:.1em;color:var(--gold);padding:14px 20px 6px;border-top:1px solid #ffffff1a;margin:10px 12px 0}
-nav .chapter:first-child{margin-top:0;border:0}
-nav a{display:block;line-height:1.65;padding:6px 14px 6px 41px;border-left:3px solid transparent;font-size:15px}
-nav a:hover{background:#ffffff08;color:white}nav a.active{background:linear-gradient(90deg,#74532c66,#74532c18);border-color:var(--gold);color:#ffe1aa}
-main{background:#fffaf0;padding:8px clamp(24px,4vw,64px) 84px;min-width:0;min-height:calc(100vh - var(--top))}
-section{display:flow-root;padding:34px 0 26px;border-bottom:1px solid var(--line)}
-.eyebrow{font-size:13px;color:#845826;letter-spacing:.13em;font-weight:bold}
-h2,h3,.covers strong{font-family:"Noto Serif TC","Songti TC","PMingLiU",serif;line-height:1.45}
-h2{font-size:clamp(26px,3vw,36px);letter-spacing:.06em;margin:3px 0 19px;padding-bottom:12px;border-bottom:3px double var(--line)}
-h3{font-size:24px;letter-spacing:.04em;margin:33px 0 15px;clear:both;color:#643f22}h3:before{content:"◆";color:#b78b48;margin-right:9px;font-size:15px;vertical-align:3px}
-h3 a:hover{text-decoration:underline}p{margin:0 0 1em}.prose{display:flow-root;text-align:justify;font-size:17px;line-height:1.95;overflow-wrap:anywhere}
-img{display:block;max-width:100%;height:auto}.prose img{float:right;width:min(300px,41%);margin:5px 0 16px 26px;box-shadow:0 0 0 1px #826844,0 5px 15px #513e2b23}
-.covers{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 26px}
-.covers a{overflow:hidden;background:#171d26;border:1px solid #a88248;border-radius:5px}
-.covers a:hover{box-shadow:0 3px 9px #593d2640;transform:translateY(-2px)}
-.covers img{width:100%}.covers strong{display:block;text-align:center;font-size:clamp(14px,1.5vw,18px);padding:10px 2px;color:#ffda96}
-.jump{display:flex;flex-wrap:wrap;font:14px/1.65 "Microsoft JhengHei",sans-serif;gap:7px;margin:0 0 20px}
-.jump a{border:1px solid #d7c6a8;padding:3px 10px;border-radius:4px;color:#70471c}
-.jump a:hover{background:#f1e6d2}.jump+h3{margin-top:22px}
-aside{clear:both;background:#f1e6d2;border-left:3px solid #ad7942;padding:12px 17px;font-size:15px;margin:1.4em 0;color:#594022}
-aside a,footer a{color:#774326;text-decoration:underline}
-b,em{color:#7e4c1d}em{font: bold 16px Georgia,serif;margin-right:.7em}
-label,.list-note{display:flex;align-items:flex-start;gap:11px;padding:10px 3px;border-bottom:1px solid #e3dac9;text-align:left}
-.list-note{margin:0;break-inside:avoid}.list-note::before{content:""}
-label{cursor:pointer}label:hover{background:#f7efdf}
-label input,.list-note::before{width:17px;height:17px;flex:none;margin:8px 1px 0;accent-color:#426044}
-label:has(input:checked){background:#e8efdf;color:#4e614a}label:has(input:checked) b{color:#426044}
-footer{margin-top:24px;color:#705c46;font-size:14px}
-#results{position:fixed;z-index:4;top:var(--top);left:50%;transform:translateX(-50%);width:min(94vw,700px);max-height:70vh;overflow:auto;background:#fffaf0;padding:10px 18px;box-shadow:0 8px 36px #17161252;border:1px solid #cbb997}
-#results a{display:block;border-top:1px solid #ded4bf;font-size:15px;padding:8px 5px}#results a:hover{background:#f4ecd9}#results small{display:block;color:#79522c}mark{background:#ffdf80}
-#up{display:block;position:fixed;right:18px;bottom:18px;background:#171d26;color:var(--gold);padding:6px 14px;border-radius:6px;box-shadow:0 2px 8px #0002}
-@media(max-width:990px){:root{--side:208px}nav a{padding-left:25px}nav .chapter{padding-left:9px}.prose{font-size:16px}.tools{padding-left:20px}}
-@media(max-width:780px){
-:root{--top:56px}.body,.bar{display:block}.bar{padding:8px 12px}.tools{padding:0;gap:8px;height:100%}.tools input{max-width:none}#menu{display:block;flex-shrink:0}h1,.rail{display:none}
-.rail.open{display:block;position:fixed;z-index:2;inset:var(--top) 0 0 0;background:#0006}.rail nav{background:#141a23;width:min(80%,315px)}
-main{padding:0 18px 60px}section{padding-top:22px}.covers{gap:6px}.covers strong{font:14px/1.6 "Microsoft JhengHei",sans-serif;white-space:pre-line}
-.prose img{margin:5px 0 10px 18px}h3{font-size:22px}#up{right:9px;bottom:9px}}
-@media(max-width:510px){.prose img{margin:0 auto 18px;float:none;width:100%;max-width:300px}.covers strong{font-size:13px}.tools button{padding:4px 7px;font-size:13px}#language svg{display:none}.tools input{padding:5px 7px;font-size:16px}}
-@media print{header,.rail,#up,#results{display:none}.body{display:block;box-shadow:none}main{padding:0}main,:root{background:white}.prose{font-size:11pt}h2,h3{break-after:avoid}section{break-before:page}img,label{break-inside:avoid}}
+:root {
+  overflow-anchor: none;
+  --ink: #28241e;
+  --gold: #eac88d;
+  --rail: #141a23;
+  --paper: #fffaf0;
+  --accent: #b58237;
+  --line: #d7c8ae;
+  --top: 68px;
+  --side: 256px;
+  font: 16px/1.9 "Microsoft JhengHei", "PingFang TC", sans-serif;
+  background: #eae4d8;
+  color: var(--ink);
+}
+* { box-sizing: border-box; }
+body, h1, h2, h3, p { margin: 0; }
+a { color: inherit; text-decoration: none; }
+button, input { font: inherit; color: inherit; }
+button {
+  cursor: pointer;
+  border: 1px solid #5e5b54;
+  background: none;
+  border-radius: 5px;
+  padding: 3px 12px;
+}
+button:hover { border-color: var(--gold); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
+
+/* 頁首與工具列 */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  background: #0e141d;
+  color: var(--gold);
+  border-bottom: 1px solid #725c39;
+}
+header, .body { max-width: 1320px; margin-inline: auto; }
+.bar, .body { display: grid; grid-template-columns: var(--side) minmax(0, 1fr); }
+.bar { height: calc(var(--top) - 1px); align-items: center; padding-right: 25px; }
+h1 { text-align: center; font: bold 23px Georgia, serif; letter-spacing: .17em; }
+h1 small {
+  display: block;
+  font: 12px/1.4 "Microsoft JhengHei", sans-serif;
+  color: #c7c1b3;
+  letter-spacing: .27em;
+  margin-top: 3px;
+}
+.tools {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  padding-left: clamp(16px, 4vw, 64px);
+  font-size: 14px;
+}
+
+html[lang=en] .zh, html:not([lang=en]) .en { display: none; }
+html[lang=en] .prose { text-align: left; line-height: 1.75; }
+html[lang=en] h1 small { letter-spacing: .08em; }
+html[lang=en] h2, html[lang=en] h3 { font-family: Georgia, serif; letter-spacing: normal; }
+#language { display: flex; align-items: center; gap: 7px; white-space: nowrap; padding: 4px 10px; }
+#language:hover { background: #eac88d12; }
+.search { width: 100%; min-width: 0; max-width: 430px; }
+#query {
+  width: 100%;
+  background: #222b38;
+  padding: 5px 14px;
+  border-radius: 5px;
+  border: 1px solid #444b54;
+  color: white;
+}
+#query::placeholder { color: #c3c6cb; }
+#menu { display: none; }
+
+/* 章節目錄 */
+.body { box-shadow: 0 2px 28px #4d402d24; }
+.rail { background: var(--rail); color: #cbd0d5; }
+nav {
+  position: sticky;
+  top: var(--top);
+  height: calc(100vh - var(--top));
+  height: calc(100dvh - var(--top));
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #756448 #151c25;
+  padding: 12px 0 32px;
+}
+nav .chapter {
+  font-size: 13px;
+  letter-spacing: .1em;
+  color: var(--gold);
+  padding: 14px 20px 6px;
+  border-top: 1px solid #ffffff1a;
+  margin: 10px 12px 0;
+}
+nav .chapter:first-child { margin-top: 0; border: 0; }
+nav a {
+  display: block;
+  line-height: 1.65;
+  padding: 6px 14px 6px 41px;
+  border-left: 3px solid transparent;
+  font-size: 15px;
+}
+nav a:hover { background: #ffffff08; color: white; }
+nav a[aria-current] {
+  background: linear-gradient(90deg, #74532c66, #74532c18);
+  border-color: var(--gold);
+  color: #ffe1aa;
+}
+
+/* 攻略內文 */
+main {
+  background: var(--paper);
+  padding: 8px clamp(24px, 4vw, 64px) 84px;
+  min-width: 0;
+  min-height: calc(100vh - var(--top));
+}
+main [id] { scroll-margin-top: calc(var(--top) + 15px); }
+main :is(h2, h3, p, label, aside):target { box-shadow: -6px 0 var(--paper), -9px 0 var(--accent); }
+section { display: flow-root; padding: 34px 0 26px; border-bottom: 1px solid var(--line); }
+.eyebrow { font-size: 13px; color: #845826; letter-spacing: .13em; font-weight: bold; }
+h2, h3, .covers strong {
+  font-family: "Noto Serif TC", "Songti TC", "PMingLiU", serif;
+  line-height: 1.45;
+}
+h2 {
+  font-size: clamp(26px, 3vw, 36px);
+  letter-spacing: .06em;
+  margin: 3px 0 19px;
+  padding-bottom: 12px;
+  border-bottom: 3px double var(--line);
+}
+h3 { font-size: 24px; letter-spacing: .04em; margin: 33px 0 15px; clear: both; color: #643f22; }
+h3::before { content: "◆"; color: #b78b48; margin-right: 9px; font-size: 15px; vertical-align: 3px; }
+h3 a:hover { text-decoration: underline; }
+p { margin: 0 0 1em; }
+.prose {
+  display: flow-root;
+  text-align: justify;
+  font-size: 17px;
+  line-height: 1.95;
+  overflow-wrap: anywhere;
+}
+
+img { display: block; max-width: 100%; height: auto; }
+.prose img {
+  float: right;
+  width: min(300px, 41%);
+  margin: 5px 0 16px 26px;
+  box-shadow: 0 0 0 1px #826844, 0 5px 15px #513e2b23;
+}
+
+/* 章節封面與小節連結 */
+.covers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 0 0 26px; }
+.covers a { overflow: hidden; background: #171d26; border: 1px solid #a88248; border-radius: 5px; }
+.covers a:hover { box-shadow: 0 3px 9px #593d2640; transform: translateY(-2px); }
+.covers img { width: 100%; }
+.covers strong {
+  display: block;
+  text-align: center;
+  font-size: clamp(14px, 1.5vw, 18px);
+  padding: 10px 2px;
+  color: #ffda96;
+}
+.jump {
+  display: flex;
+  flex-wrap: wrap;
+  font: 14px/1.65 "Microsoft JhengHei", sans-serif;
+  gap: 7px;
+  margin: 0 0 20px;
+}
+.jump a { border: 1px solid #d7c6a8; padding: 3px 10px; border-radius: 4px; color: #70471c; }
+.jump a:hover { background: #f1e6d2; }
+.jump + h3 { margin-top: 22px; }
+
+aside {
+  clear: both;
+  background: #f1e6d2;
+  border-left: 3px solid #ad7942;
+  padding: 12px 17px;
+  font-size: 15px;
+  margin: 1.4em 0;
+  color: #594022;
+}
+aside a, footer a { color: #774326; text-decoration: underline; }
+b, em { color: #7e4c1d; }
+em { font: bold 16px Georgia, serif; margin-right: .7em; }
+
+/* 收集清單 */
+label, .list-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 10px 3px;
+  border-bottom: 1px solid #e3dac9;
+  text-align: left;
+}
+.list-note { margin: 0; break-inside: avoid; }
+.list-note::before { content: ""; }
+label { cursor: pointer; }
+label:hover { background: #f7efdf; }
+label input, .list-note::before {
+  width: 17px;
+  height: 17px;
+  flex: none;
+  margin: 8px 1px 0;
+  accent-color: #426044;
+}
+label:has(input:checked) { background: #e8efdf; color: #4e614a; }
+label:has(input:checked) b { color: #426044; }
+footer { margin-top: 24px; color: #705c46; font-size: 14px; }
+
+/* 搜尋結果 */
+nav, #results { overscroll-behavior: contain; }
+#results {
+  position: fixed;
+  top: var(--top);
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(94vw, 700px);
+  max-height: 70vh;
+  max-height: 70dvh;
+  overflow: auto;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 16px;
+  padding: 10px 18px;
+  box-shadow: 0 8px 36px #17161252;
+  border: 1px solid #cbb997;
+}
+#results a {
+  display: block;
+  border-top: 1px solid #ded4bf;
+  font-size: 15px;
+  padding: 8px 5px;
+  overflow-wrap: anywhere;
+}
+#results a:hover, #results a:focus-visible { background: #f4ecd9; }
+#results small { display: block; color: #79522c; }
+mark { background: #ffdf80; }
+
+#up {
+  display: block;
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  background: #171d26;
+  color: var(--gold);
+  padding: 6px 14px;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px #0002;
+}
+
+@media (max-width: 990px) {
+  :root { --side: 208px; }
+  nav a { padding-left: 25px; }
+  nav .chapter { padding-left: 9px; }
+  .prose { font-size: 16px; }
+  .tools { padding-left: 20px; }
+}
+
+@media (max-width: 780px) {
+  :root { --top: 56px; }
+  .body, .bar { display: block; }
+  .bar { padding: 8px 12px; }
+  .tools { padding: 0; gap: 8px; height: 100%; }
+  .search { max-width: none; }
+  #menu { display: block; flex-shrink: 0; }
+  h1, .rail { display: none; }
+  html:has(.rail.open) { overflow: hidden; }
+  .rail.open { display: block; position: fixed; z-index: 2; inset: var(--top) 0 0; background: #0006; }
+  .rail nav { background: var(--rail); width: min(80%, 315px); }
+  main { padding: 0 18px 60px; }
+  section { padding-top: 22px; }
+  .covers { gap: 6px; }
+  .covers strong { font: 14px/1.6 "Microsoft JhengHei", sans-serif; white-space: pre-line; }
+  .prose img { margin: 5px 0 10px 18px; }
+  h3 { font-size: 22px; }
+  #up { right: 9px; bottom: 9px; }
+}
+
+@media (max-width: 510px) {
+  .prose img { margin: 0 auto 18px; float: none; width: 100%; max-width: 300px; }
+  .covers strong { font-size: 13px; }
+  .tools button { padding: 4px 7px; font-size: 13px; }
+  #language svg { display: none; }
+  #query { padding: 5px 7px; font-size: 16px; }
+}
+
+@media print {
+  header, .rail, #up, #results { display: none; }
+  .body { display: block; box-shadow: none; }
+  main { padding: 0; }
+  main, :root { background: white; }
+  .prose { font-size: 11pt; }
+  h2, h3 { break-after: avoid; }
+  section { break-before: page; }
+  img, label { break-inside: avoid; }
+}
 </style>
 </head>
 <body>
-<header><div class="bar"><h1><a href="#start">MARDEK<small><span class="zh">官方攻略・繁中譯本</span><span class="en">Official Walkthrough</span></small></a></h1>
-<div class="tools">
-<button id="menu" aria-controls="toc" aria-expanded="false">☰ <span class="zh">目錄</span><span class="en">Menu</span></button>
-<input id="query" type="search" aria-label="搜尋攻略" placeholder="搜尋地點、物品、角色…" autocomplete="off">
-<button id="language" type="button" aria-label="切換至英文原版">
-<svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="10" cy="10" r="8.5"/><ellipse cx="10" cy="10" rx="3.8" ry="8.5"/><path d="M2 10h16"/></svg>
-<span class="zh">英文原版</span><span class="en" lang="zh-Hant">繁體中文</span>
-</button>
-</div></div></header>
-<div id="results" hidden></div>
+<header>
+  <div class="bar">
+    <h1><a href="#start">MARDEK<small><span class="zh">官方攻略・繁中譯本</span><span class="en">Official Walkthrough</span></small></a></h1>
+    <div class="tools">
+      <button id="menu" aria-controls="toc" aria-expanded="false">☰ <span class="zh">目錄</span><span class="en">Menu</span></button>
+      <div class="search" role="search">
+        <input id="query" type="search" aria-label="搜尋攻略" aria-controls="results" placeholder="搜尋地點、物品、角色…" autocomplete="off">
+        <div id="results" hidden>
+          <div id="count" role="status"></div>
+          <div id="matches"></div>
+        </div>
+      </div>
+      <button id="language" type="button" aria-label="切換至英文原版">
+        <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+          <circle cx="10" cy="10" r="8.5"/><ellipse cx="10" cy="10" rx="3.8" ry="8.5"/><path d="M2 10h16"/>
+        </svg>
+        <span class="zh">英文原版</span><span class="en" lang="zh-Hant">繁體中文</span>
+      </button>
+    </div>
+  </div>
+</header>
 <div class="body"><div class="rail"><nav id="toc" aria-label="攻略目錄"><div class="chapter"><span class="zh">閱讀指南</span><span class="en">Getting Started</span></div>
 <a href="#start"><span class="zh">攻略簡介</span><span class="en">Intro</span></a>
 <a href="#s65"><span class="zh">冒險訣竅</span><span class="en">General Tips</span></a>
@@ -751,91 +1005,248 @@ main{padding:0 18px 60px}section{padding-top:22px}.covers{gap:6px}.covers strong
 </main></div>
 <a id="up" href="#start" aria-label="回到頂端">↑</a>
 <script>
-const $=q=>document.querySelector(q), $$=q=>[...document.querySelectorAll(q)];
-const rail=$('.rail'),menu=$('#menu'),query=$('#query'),results=$('#results'),sections=$$('section'),links=$$('nav a');
-function toggle(show){rail.classList.toggle('open',show);menu.setAttribute('aria-expanded',String(show))}
-menu.onclick=()=>{toggle(!rail.classList.contains('open'));results.hidden=true};
-rail.onclick=e=>{if(e.target===rail||e.target.closest('a')) toggle(false)};
-let current=null;
-function update(){
- let active=sections.filter(s=>s.getBoundingClientRect().top<125).pop()||sections[0];
- if(innerHeight+scrollY>=document.documentElement.scrollHeight-2)active=sections.at(-1);
- if(current===active)return;
- current=active;
- for(const a of links){
-  let selected=a.hash==='#'+active.id;
-  a.classList.toggle('active',selected);
-  if(selected){a.setAttribute('aria-current','location');let n=$('nav');
-   if(a.offsetTop<n.scrollTop||a.offsetTop+a.offsetHeight>n.scrollTop+n.clientHeight)n.scrollTop=Math.max(0,a.offsetTop-n.clientHeight/2)
-  }else a.removeAttribute('aria-current')
- }
+const root = document.documentElement;
+const header = document.querySelector('header');
+const main = document.querySelector('main');
+const menu = document.querySelector('#menu');
+const rail = document.querySelector('.rail');
+const toc = document.querySelector('#toc');
+const up = document.querySelector('#up');
+const language = document.querySelector('#language');
+const searchBox = document.querySelector('.search');
+const query = document.querySelector('#query');
+const results = document.querySelector('#results');
+const count = document.querySelector('#count');
+const matches = document.querySelector('#matches');
+
+// 目錄與正文共用章節錨點，捲動時只更新前後兩個連結。
+const topics = Array.from(toc.querySelectorAll('a'), link => ({
+  link,
+  section: document.getElementById(link.hash.slice(1))
+}));
+let activeLink;
+
+function atEnd() {
+  return scrollY + innerHeight >= root.scrollHeight - 2;
 }
-addEventListener('scroll',update,{passive:true});addEventListener('load',update);update();
-for(const input of $$('label input')){
- const key='mardek.guide.v1.'+input.id;
- try{input.checked=localStorage.getItem(key)==='1'}catch{}
- input.onchange=()=>{try{input.checked?localStorage.setItem(key,'1'):localStorage.removeItem(key)}catch{}}
+
+function revealCurrentLink() {
+  if (!toc.clientHeight) return;
+  const top = activeLink.offsetTop;
+  if (top < toc.scrollTop || top + activeLink.offsetHeight > toc.scrollTop + toc.clientHeight) {
+    toc.scrollTop = top - toc.clientHeight / 2;
+  }
 }
-const rows=$$('main h2,main h3,main p,main label,main aside,main li');
-rows.forEach((node,i)=>{if(!node.id)node.id='row'+i});
-const readingBlocks=$$('section,.covers,.jump,main h2,main h3,main p,main label,footer');
-const language=$('#language'),root=document.documentElement;
-const pictures=$$('img[data-en]').map(img=>[img,img.alt]);
-let english=false;
-function buildIndex(){
- return rows.filter(n=>!english || !n.classList.contains('zh')).map(node=>{
-  const section=node.closest('section');
-  return [node.id,node.innerText,section.querySelector('.eyebrow').innerText+(english?' / ':' ／ ')+section.querySelector('h2').innerText]
- })
+
+function updateContents() {
+  const edge = header.offsetHeight + 48;
+  const topic = atEnd() ? topics.at(-1) :
+    topics.find(({ section }) => section.getBoundingClientRect().bottom > edge);
+  if (!topic || activeLink === topic.link) return;
+
+  activeLink?.removeAttribute('aria-current');
+  activeLink = topic.link;
+  activeLink.setAttribute('aria-current', 'location');
+  revealCurrentLink();
 }
-let index=buildIndex();
-language.onclick=()=>{
- // Use the first readable paragraph as the anchor. The two languages wrap differently.
- const top=$('header').getBoundingClientRect().bottom;
- const anchor=readingBlocks.find(n=>{
-  const box=n.getBoundingClientRect();
-  return n.matches('section')?box.top>=top-1:box.bottom>top+22
- }) || $('footer');
- const before=anchor.getBoundingClientRect();
- const fraction=Math.max(0,(top-before.top)/before.height);
- const wasAtTop=scrollY===0,wasAtEnd=scrollY+innerHeight>=root.scrollHeight-1;
- toggle(false);
- results.hidden=true;
- results.replaceChildren();
- english=!english;
- root.lang=english?'en':'zh-Hant-TW';
- document.title=english?'MARDEK RPG | Official Walkthrough':'MARDEK RPG ｜ 官方攻略・繁體中文版';
- language.setAttribute('aria-label',english?'Switch to Traditional Chinese':'切換至英文原版');
- query.placeholder=english?'Search places, items, characters…':'搜尋地點、物品、角色…';
- query.setAttribute('aria-label',english?'Search walkthrough':'搜尋攻略');
- $('#toc').setAttribute('aria-label',english?'Contents':'攻略目錄');
- $('#up').setAttribute('aria-label',english?'Back to top':'回到頂端');
- for(const [img,zh] of pictures)img.alt=english?img.dataset.en:zh;
- index=buildIndex();
- const after=anchor.getBoundingClientRect();
- if(wasAtEnd)scrollTo(0,root.scrollHeight);
- else if(!wasAtTop)scrollBy(0,after.top-before.top+fraction*(after.height-before.height));
- current=null;
- update()
-};
-function search(){
- const word=query.value.trim().toLowerCase();
- results.replaceChildren();results.hidden=!word;if(!word)return;
- toggle(false);
- const found=index.filter(([,t])=>t.toLowerCase().includes(word));
- results.append(english?found.length+(found.length===1?' result':' results'):'找到 '+found.length+' 筆');
- for(const [id,t,group] of found){
-  let a=document.createElement('a'),b=document.createElement('small'),m=document.createElement('mark');
-  let i=t.toLowerCase().indexOf(word),j=i+word.length;
-  b.textContent=group;m.textContent=t.slice(i,j);a.href='#'+id;
-  a.append(b,(i>22?'…':'')+t.slice(Math.max(0,i-22),i),m,t.slice(j,j+45)+(t.length>j+45?'…':''));
-  results.append(a)
- }
- results.scrollTop=0
+
+function setMenu(open) {
+  rail.classList.toggle('open', open);
+  menu.setAttribute('aria-expanded', String(open));
+  main.inert = up.inert = open;
+  if (open) {
+    results.hidden = true;
+    revealCurrentLink();
+    activeLink.focus({ preventScroll: true });
+  }
 }
-query.oninput=search;query.onfocus=search;query.onclick=search;
-query.onkeydown=e=>{if(e.key==='Enter')results.querySelector('a')?.click()};
-document.addEventListener('click',e=>{if(e.target!==query)results.hidden=true});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){results.hidden=true;toggle(false);query.blur()}});
+
+menu.addEventListener('click', () => setMenu(!rail.classList.contains('open')));
+rail.addEventListener('click', event => {
+  if (event.target === rail || event.target.closest('a')) setMenu(false);
+});
+window.addEventListener('scroll', updateContents, { passive: true });
+window.addEventListener('load', updateContents);
+window.addEventListener('resize', () => {
+  if (!menu.offsetWidth && rail.classList.contains('open')) setMenu(false);
+  updateContents();
+  revealCurrentLink();
+});
+updateContents();
+
+// 沿用原有的勾選紀錄。瀏覽器停用儲存空間時仍能在本頁勾選。
+for (const input of main.querySelectorAll('input[type=checkbox]')) {
+  const key = 'mardek.guide.v1.' + input.id;
+  try {
+    input.checked = localStorage.getItem(key) === '1';
+  } catch {}
+  input.addEventListener('change', () => {
+    try {
+      if (input.checked) localStorage.setItem(key, '1');
+      else localStorage.removeItem(key);
+    } catch {}
+  });
+}
+
+// 先固定段落網址，讓舊的 #row… 連結即使尚未搜尋也能直接開啟。
+const rowSelector = 'h2, h3, p, label, aside, li';
+main.querySelectorAll(rowSelector).forEach((node, i) => {
+  if (!node.id) node.id = 'row' + i;
+});
+
+const indexes = new Map();
+let lastWord = '';
+let english = false;
+
+function buildIndex() {
+  const lang = english ? '.en' : '.zh';
+  const separator = english ? ' / ' : ' ／ ';
+  const entries = [];
+  for (const { section } of topics) {
+    const chapter = section.querySelector('.eyebrow ' + lang).textContent;
+    const title = section.querySelector('h2 ' + lang).textContent;
+    const group = chapter + separator + title;
+    let subtitle = '';
+    for (const row of section.querySelectorAll(rowSelector)) {
+      // 編號由兩種語言共用，譯註則只有中文版。
+      const content = row.matches(lang) ? row : row.querySelector(lang);
+      if (!content) continue;
+      const text = (row.querySelector('em')?.textContent || '') + content.textContent;
+      const heading = row.matches('h3');
+      const path = subtitle && !heading ? group + separator + subtitle : group;
+      entries.push({ id: row.id, path, text, lower: text.toLowerCase() });
+      if (heading) subtitle = text;
+    }
+  }
+  return entries;
+}
+
+function resultLink({ id, path, text }, start, length) {
+  const link = document.createElement('a');
+  const label = document.createElement('small');
+  const mark = document.createElement('mark');
+  const end = start + length;
+  link.href = '#' + id;
+  label.textContent = path;
+  mark.textContent = text.slice(start, end);
+  link.append(label,
+    (start > 22 ? '…' : '') + text.slice(Math.max(0, start - 22), start),
+    mark,
+    text.slice(end, end + 45) + (text.length > end + 45 ? '…' : ''));
+  return link;
+}
+
+function renderResults(word) {
+  if (!indexes.has(root.lang)) indexes.set(root.lang, buildIndex());
+
+  const fragment = document.createDocumentFragment();
+  for (const entry of indexes.get(root.lang)) {
+    const start = entry.lower.indexOf(word);
+    if (start >= 0) fragment.append(resultLink(entry, start, word.length));
+  }
+  const total = fragment.childElementCount;
+  count.textContent = english ? total + (total === 1 ? ' result' : ' results') : '找到 ' + total + ' 筆';
+  matches.replaceChildren(fragment);
+}
+
+function search() {
+  const word = query.value.trim().toLowerCase();
+  results.hidden = !word;
+  if (!word) return;
+  if (word !== lastWord) {
+    renderResults(word);
+    lastWord = word;
+  }
+  results.scrollTop = 0;
+}
+
+query.addEventListener('focus', () => {
+  if (rail.classList.contains('open')) setMenu(false);
+  search();
+});
+query.addEventListener('click', search);
+query.addEventListener('input', event => {
+  if (!event.isComposing) search();
+});
+query.addEventListener('compositionend', search);
+searchBox.addEventListener('keydown', event => {
+  if (event.isComposing || event.keyCode === 229) return;
+  if (event.target === query && event.key === 'Enter' && !results.hidden) {
+    matches.firstElementChild?.click();
+  } else if (event.key === 'ArrowDown') {
+    event.preventDefault();
+    if (event.target === query) search();
+    if (!results.hidden) {
+      const next = event.target === query ? matches.firstElementChild : event.target.nextElementSibling;
+      next?.focus();
+    }
+  } else if (event.key === 'ArrowUp' && event.target !== query) {
+    event.preventDefault();
+    (event.target.previousElementSibling || query).focus();
+  }
+});
+
+function dismissOutsideSearch(event) {
+  if (!searchBox.contains(event.target)) results.hidden = true;
+}
+matches.addEventListener('click', event => {
+  if (event.target.closest('a')) results.hidden = true;
+});
+document.addEventListener('click', dismissOutsideSearch);
+document.addEventListener('focusin', dismissOutsideSearch);
+document.addEventListener('keydown', event => {
+  if (event.key !== 'Escape' || event.isComposing || event.keyCode === 229) return;
+  if (!results.hidden) {
+    event.preventDefault();
+    query.focus();
+    results.hidden = true;
+  } else if (rail.classList.contains('open')) {
+    setMenu(false);
+    menu.focus();
+  }
+});
+
+// 兩種語言的段落高度不同，以視窗上緣所在的段落及閱讀比例還原位置。
+const pictures = Array.from(main.querySelectorAll('img[data-en]'), img => [img, img.alt]);
+
+function readingAnchor() {
+  const top = header.offsetHeight;
+  for (const { section } of topics) {
+    const box = section.getBoundingClientRect();
+    if (box.bottom <= top) continue;
+    if (box.top >= top - 1) return section;
+    for (const block of section.querySelectorAll('.covers, .jump, h2, h3, p, label')) {
+      if (block.getBoundingClientRect().bottom > top + 22) return block;
+    }
+  }
+  return main.querySelector('footer');
+}
+
+language.addEventListener('click', () => {
+  const anchor = readingAnchor();
+  const before = anchor.getBoundingClientRect();
+  const fraction = Math.max(0, (header.offsetHeight - before.top) / before.height);
+  const wasAtTop = scrollY === 0;
+  const wasAtEnd = atEnd();
+  setMenu(false);
+  results.hidden = true;
+  lastWord = '';
+
+  english = !english;
+  root.lang = english ? 'en' : 'zh-Hant-TW';
+  document.title = english ? 'MARDEK RPG | Official Walkthrough' : 'MARDEK RPG ｜ 官方攻略・繁體中文版';
+  language.setAttribute('aria-label', english ? 'Switch to Traditional Chinese' : '切換至英文原版');
+  query.placeholder = english ? 'Search places, items, characters…' : '搜尋地點、物品、角色…';
+  query.setAttribute('aria-label', english ? 'Search walkthrough' : '搜尋攻略');
+  toc.setAttribute('aria-label', english ? 'Contents' : '攻略目錄');
+  up.setAttribute('aria-label', english ? 'Back to top' : '回到頂端');
+  for (const [img, zh] of pictures) img.alt = english ? img.dataset.en : zh;
+
+  const after = anchor.getBoundingClientRect();
+  if (wasAtEnd) scrollTo(0, root.scrollHeight);
+  else if (!wasAtTop) scrollBy(0, after.top - before.top + fraction * (after.height - before.height));
+  updateContents();
+  revealCurrentLink();
+});
 </script>
 </body></html>
