@@ -12,6 +12,8 @@
 
 為了更符合現代玩家的遊玩習慣，繁體中文版在原版的遊戲設定中新增了「**加速移動**」選項。開啟後，角色在城鎮、迷宮和世界地圖上的移動速度加倍，戰鬥、對話和劇情演出則維持原速。
 
+遊戲與攻略的譯稿、共用譯名表和重建工具由 `MardekArchiveBuilder/translations/` 管理。遊玩時只需本專案的檔案。
+
 ## 在 Windows 上執行
 
 需要已安裝 [Python 3](https://www.python.org/downloads/windows/) 的電腦，並能在命令提示字元執行 `python`。遊戲已內附 [Ruffle](https://ruffle.rs/) 播放器，可在本機離線遊玩。
